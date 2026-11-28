@@ -1,9 +1,11 @@
-export const OFFERIN_AFFILIATE_URL = "https://app.offerin.cn/r/aff_Wsk_9WRpwPmN";
+// This deployment links to OfferIN directly, with no affiliate code.
+// Upstream syncs may restore the affiliate URL here; re-apply this change after merging them.
+export const OFFERIN_AFFILIATE_URL = "https://app.offerin.cn/";
 
 export const OFFERIN_CONFIG = {
   affiliateUrl: OFFERIN_AFFILIATE_URL,
-  partner: "magicv.art",
-  campaign: "offerin-aff-page",
+  partner: "magic-resume.yantorno.party",
+  campaign: "offerin-page",
 };
 
 export type TrackPlacement =
