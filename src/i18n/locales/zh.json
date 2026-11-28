@@ -1,5 +1,8 @@
 {
   "common": {
+    "editorLoading": "正在准备编辑器，首次打开可能需要一点时间…",
+    "editorLoadFailed": "编辑器加载失败，请检查网络后重试。",
+    "reloadEditor": "重新加载编辑器",
     "title": "魔方简历",
     "subtitle": "AI 驱动简历编辑器",
     "description": "魔方简历是一款开源的简历编辑器，免费，隐私优先。无需注册登录，数据完全存储在本地，支持数据导出备份，确保您的简历数据随时可用。",
@@ -69,8 +72,8 @@
       "content": " 全新的 AI 简历优化功能已上线"
     },
     "cta": {
-      "title": "开启你的新职业篇章",
-      "description": "立即使用魔方简历，创建一份令人印象深刻的简历",
+      "title": "从一份好简历，走向下一程",
+      "description": "无需注册登录，现在就开始整理你的经历，做出一份干净、专业的简历。",
       "button": "免费开始使用"
     },
     "footer": {
@@ -113,7 +116,9 @@
         "theme": "切换主题",
         "menu": "打开菜单",
         "close": "关闭菜单",
-        "skip": "跳转到主要内容"
+        "skip": "跳转到主要内容",
+        "contact": "联系我",
+        "xiaohongshuAlt": "四月清晨的小红书名片二维码"
       },
       "hero": {
         "editorAlt": "魔方简历真实工作台：内容编辑与实时简历预览",
@@ -122,21 +127,21 @@
         "local": "简历本地保存"
       },
       "templates": {
-        "title": "你的风格，不止一种。",
-        "description": "干净利落，或鲜明大胆。挑一个喜欢的起点，写下只属于你的经历。",
+        "title": "不同风格，同样专业",
+        "description": "或沉稳干练，或舒展鲜明。选一款顺眼的版式，认真梳理属于你的职业经历。",
         "browse": "浏览模板",
         "all": "查看全部模板",
         "choose": "选择简历模板",
         "classic": "经典",
         "minimalist": "极简",
         "editorial": "画报",
-        "swiss": "瑞士风格",
+        "swiss": "瑞士",
         "preview": "放大预览{name}模板",
         "alt": "{name}模板的示例简历",
-        "previewDescription": "当前为示例内容。进入模板库，即可选择模板并开始编辑。"
+        "previewDescription": "以上为模板示例，进入模板库即可选用并开始编辑。"
       },
       "footer": {
-        "note": "免费、开源。为你的下一步而做。",
+        "note": "免费、开源。愿你走好职业路上的每一步。",
         "source": "查看源码"
       },
       "illustrations": {
@@ -187,7 +192,28 @@
       "importSuccess": "配置导入成功",
       "importError": "配置导入失败，请检查文件格式",
       "importDialog": {
+        "description": "选择导入方式，AI 识别结果会在创建简历前供你确认。",
+        "markdownTitle": "导入 Markdown",
+        "markdownDescription": "使用你的 AI 提供商将 Markdown 简历解析为结构化数据",
+        "markdownInstructions": "上传文件或粘贴完整正文，AI 将按简历字段识别内容，预览确认后创建新简历。",
+        "markdownUpload": "选择 Markdown 文件",
+        "markdownTextLabel": "Markdown 正文",
+        "markdownPlaceholder": "# 姓名\n\n## 工作经历\n公司、职位、时间及工作成果……\n\n也可以直接粘贴你已有的 Markdown 简历。",
+        "markdownLimit": "支持 UTF-8 的 .md / .markdown 文件，最多 128 KB、30,000 字符。",
+        "markdownImageNote": "仅识别正文，不下载或识别文中的图片。",
+        "markdownParsing": "AI 正在识别简历内容，完成后可预览确认……",
+        "markdownParse": "导入",
+        "cancelParsing": "取消解析",
+        "markdownDefaultTitle": "Markdown 导入的简历",
+        "markdownSuccess": "Markdown 导入成功",
+        "markdownPreviewDescription": "核对以下全部识别内容，确认后将创建一份新简历并套用默认模板。图片与原 Markdown 排版不会保留。",
+        "backToMarkdown": "返回修改正文",
+        "skills": "专业技能",
+        "selfEvaluation": "自我评价",
+        "additionalInformation": "其他信息",
+        "importFailed": "简历识别失败，请检查内容及模型配置后重试。",
         "title": "导入简历",
+        "aiSectionTitle": "AI 识别导入",
         "jsonTitle": "导入 JSON",
         "jsonDescription": "导入已导出的简历配置文件（.json）",
         "pdfTitle": "导入 PDF",
@@ -197,6 +223,7 @@
         "pdfError": "PDF 导入失败，请检查 PDF 内容或 Gemini 配置",
         "configRequired": "请先在 AI 模型页面添加支持 PDF 的模型，并选择用于 PDF 导入",
         "modelLabel": "导入模型：{model}",
+        "modelNotConfigured": "未配置对应模型",
         "configure": "配置模型",
         "previewTitle": "确认识别结果",
         "previewDescription": "内容将套用默认模板；创建后可在编辑器中核对和修改全文。原 PDF 排版和照片不会保留。",
@@ -208,9 +235,12 @@
         "publications": "论文发表",
         "missingName": "未识别到姓名，请在创建后核对简历内容",
         "errors": {
-          "configRequired": "请填写 PDF 导入模型的 API Key、模型 ID 和 Base URL",
+          "markdownTooLarge": "Markdown 超过 128 KB 或 30,000 字符，请精简后重试。",
+          "invalidMarkdown": "无法读取 Markdown，请选择 UTF-8 编码的 .md / .markdown 文本文件。",
+          "emptyMarkdown": "请先上传文件或粘贴 Markdown 正文。",
+          "configRequired": "请先配置并选择用于导入的 AI 模型。",
           "invalidRequest": "导入请求格式不正确，请刷新后重试",
-          "invalidProvider": "服务商与接口类型不匹配，请检查 PDF 模型配置",
+          "invalidProvider": "服务商与接口类型不匹配，请检查模型配置。",
           "invalidEndpoint": "Base URL 必须是有效的 HTTP(S) 地址，不能包含查询参数或账号密码",
           "invalidImages": "页面图片无效，请重新选择 PDF",
           "tooManyPages": "PDF 超过 10 页，请拆分后导入；未导入任何页面",
@@ -223,17 +253,14 @@
           "modelOrEndpointError": "模型或接口不支持此请求，请核对模型 ID、Base URL、接口类型及图片输入能力",
           "upstreamError": "模型服务暂时不可用，请稍后重试",
           "networkError": "无法连接模型服务，请检查服务端网络、代理和 Base URL",
-          "timeout": "识别超时，请减少页数或换用更快的视觉模型",
+          "timeout": "识别超时，请精简内容或换用更快的模型。",
           "invalidOutput": "模型返回的简历结构不正确，请重试或更换模型",
-          "emptyOutput": "模型未识别到有效简历内容，请检查 PDF 或更换视觉模型",
-          "truncatedOutput": "模型输出未完成，请减少页数后重试；未创建简历",
+          "emptyOutput": "模型未识别到有效简历内容，请检查文档或更换模型。",
+          "truncatedOutput": "模型输出未完成，请精简内容后重试；未创建简历。",
           "refused": "模型拒绝处理该内容，请检查文件或更换模型",
           "visionTestFailed": "未能正确识别测试图片，请确认模型和接口支持图片输入"
         },
         "geminiConfigRequired": "请先在 AI 服务商设置页配置 Gemini API Key 和模型 ID",
-        "markdownTitle": "导入 Markdown",
-        "markdownDescription": "使用你的 AI 提供商将 Markdown 简历解析为结构化数据",
-        "markdownSuccess": "Markdown 导入成功",
         "markdownError": "Markdown 导入失败,请检查文件或 AI 配置",
         "aiConfigRequired": "请先在 AI 设置中配置 AI 提供商(API Key 和模型)"
       },
@@ -281,6 +308,14 @@
         "light": "浅色",
         "dark": "深色",
         "system": "跟随系统"
+      },
+      "language": {
+        "title": "语言",
+        "description": "选择您偏好的界面显示语言。",
+        "zh": "简体中文",
+        "zhDesc": "中文 (简体)",
+        "en": "English",
+        "enDesc": "英语 (美国)"
       },
       "syncDirectory": {
         "title": "同步目录",
@@ -353,8 +388,8 @@
           },
           "eyebrow": "工作空间 / 偏好设置",
           "title": "AI 模型",
-          "description": "在一个地方管理模型，让简历写作和 PDF 识别各有所选。",
-          "catalogDescription": "每个厂商只需配置一次 API Key，可使用内置模型或从服务商获取更多模型，再分配给文字助手和 PDF 解析。",
+          "description": "在一个地方管理模型，让简历写作、Markdown 导入和 PDF 解析各有所选。",
+          "catalogDescription": "每个厂商只需配置一次 API Key，可使用内置模型或从服务商获取更多模型，再分配给文字助手（润色、语法与 Markdown 导入）和 PDF 解析。",
           "addModel": "添加模型",
           "add": "添加",
           "library": "我的模型",
@@ -382,9 +417,9 @@
           "textChange": "选择文字助手模型",
           "pdfChange": "选择 PDF 解析模型",
           "textTitle": "文字助手",
-          "textDescription": "简历润色 · 语法检查",
+          "textDescription": "简历润色 · 语法检查 · Markdown 导入",
           "pdfTitle": "PDF 解析",
-          "pdfDescription": "识别页面 · 提取内容",
+          "pdfDescription": "PDF 导入 · 识别页面与提取内容",
           "unassigned": "未选择模型",
           "noModels": "先添加模型",
           "noPdfModels": "暂无支持 PDF 的模型",
@@ -427,6 +462,24 @@
           "detecting": "正在检测连接…",
           "connectionSuccess": "连接正常",
           "connectionFailed": "连接失败，请检查配置",
+          "connectionErrors": {
+            "configRequired": "请填写 API Key、模型 ID 和 Base URL",
+            "invalidRequest": "连接检测请求无效，请刷新后重试",
+            "invalidProvider": "服务商与接口类型不匹配，请检查模型配置",
+            "invalidEndpoint": "Base URL 必须是有效的 HTTP(S) 地址，不能包含查询参数或账号密码",
+            "requestTooLarge": "连接配置超过请求大小限制",
+            "authenticationFailed": "API Key 未通过当前接口认证，请检查密钥和接口地址",
+            "modelAccessDenied": "当前 API Key 没有该模型的访问权限",
+            "rateLimited": "服务商限流或额度不足，请检查账户额度并稍后重试",
+            "modelOrEndpointError": "模型或接口不支持此请求，请核对模型 ID、Base URL 和接口类型",
+            "upstreamError": "模型服务暂时不可用，请稍后重试",
+            "networkError": "无法连接模型服务，请检查服务端网络、代理和 Base URL",
+            "timeout": "连接检测超时，请稍后重试或检查模型服务",
+            "invalidOutput": "模型未返回预期的测试回复，请检查模型和接口配置",
+            "emptyOutput": "模型返回了空内容，请检查模型和接口配置",
+            "truncatedOutput": "模型测试回复未完成，请重试",
+            "refused": "模型拒绝了连接测试请求，请检查模型配置"
+          },
           "autoSaved": "修改已自动保存",
           "testHint": "测试使用示例内容，会消耗少量 API 额度。测试不会保存修改。",
           "pdfTestSuccess": "图片识别与 JSON 返回测试通过。",
@@ -449,7 +502,8 @@
             "doubao": "豆包",
             "deepseek": "DeepSeek",
             "gemini": "Gemini",
-            "anthropic": "Claude"
+            "anthropic": "Claude",
+            "orcarouter": "OrcaRouter"
           },
           "protocols": {
             "chat-completions": "Chat Completions",
@@ -459,6 +513,8 @@
           },
           "fetchModels": {
             "button": "获取模型列表",
+            "loading": "正在获取模型…",
+            "retry": "重新获取模型列表",
             "noKey": "请先填写 API Key",
             "success": "模型列表已获取",
             "empty": "服务商未返回任何模型",
@@ -482,6 +538,65 @@
               "timeout": "获取模型列表超时，请稍后重试",
               "invalidRequest": "请求无效，请重试"
             }
+          },
+          "orca": {
+            "authorize": "授权连接",
+            "reauthorize": "重新授权",
+            "authorized": "已授权",
+            "authorizationHint": "授权后自动填入密钥，也可手动填写",
+            "catalogConnectHint": "授权连接或填写密钥后，获取可用模型。",
+            "noCredential": "请先登录 OrcaRouter 或填写 API Key",
+            "or": "或",
+            "apiKeyTitle": "OrcaRouter - API",
+            "apiKeyHint": "粘贴已有的 OrcaRouter API Key，仅保存在当前浏览器。",
+            "apiKeyLabel": "OrcaRouter API Key",
+            "signInTitle": "OrcaRouter - Auth",
+            "signInHint": "前往 OrcaRouter 登录并授权，完成后自动返回并连接。",
+            "emailLabel": "邮箱（可选）",
+            "emailPlaceholder": "you@example.com",
+            "connectAction": "使用 OrcaRouter 登录",
+            "connected": "已连接 OrcaRouter",
+            "clearKey": "清除密钥",
+            "hideKey": "隐藏 API Key",
+            "showKey": "显示 API Key",
+            "manageKeys": "管理已授权应用",
+            "saveHint": "配置仅保存在当前浏览器，登录后点击获取模型列表。",
+            "needsReauth": "OrcaRouter 已拒绝该密钥，请重新登录或粘贴新密钥。",
+            "reauth": "重新登录",
+            "reauthRequired": "需要重新登录",
+            "modelSelectorTitle": "模型",
+            "modelPlaceholder": "选择模型",
+            "modelSearch": "搜索模型",
+            "modelEmpty": "暂无兼容模型",
+            "catalogLive": "实时目录",
+            "catalogCount": "{count} 个兼容模型",
+            "catalogRefresh": "刷新",
+            "capabilityImage": "支持图片",
+            "errors": {
+              "missingKey": "请填写 OrcaRouter API Key。",
+              "invalidKey": "该 API Key 不可用，请检查是否含换行或多余空格。",
+              "signInDenied": "授权请求被拒绝。",
+              "signInStateMismatch": "返回的 state 与本次登录不匹配。",
+              "signInExpired": "授权已失效或已被使用，请返回设置重新登录。",
+              "signInScope": "OrcaRouter 授予的 scope 与请求不一致。",
+              "signInRateLimited": "登录次数过多，请复用已保存的密钥或稍后再试。",
+              "signInTimeout": "登录超时，请重新开始。",
+              "signInCancelled": "已取消登录。",
+              "signInNetwork": "无法连接 OrcaRouter，请检查网络后重试。",
+              "signInUnavailable": "OrcaRouter 登录暂不可用，请稍后重试。"
+            },
+            "catalogStatus": {
+              "idle": "尚未获取",
+              "ready": "实时模型列表",
+              "error": "获取失败"
+            },
+            "catalogIdle": "点击获取模型列表，选择文字助手使用的模型。支持图片的模型还可在上方分配给 PDF 解析。",
+            "catalogFailed": "获取失败，请检查凭据后重试。已保存的模型配置保持不变。",
+            "redirecting": "正在前往 OrcaRouter…",
+            "callbackTitle": "正在连接 OrcaRouter",
+            "callbackProgress": "正在验证授权，请稍候。",
+            "callbackFailed": "未能完成登录",
+            "returnToSettings": "返回 AI 设置"
           }
         },
         "anthropic": {
@@ -699,10 +814,15 @@
         },
         "flexibleHeaderLayout": {
           "title": "长标题模式"
+        },
+        "dateFormat": {
+          "title": "日期格式",
+          "shortMonth": "2024年06月 (中文年月)"
         }
       }
     },
     "basicPanel": {
+      "emailUnderline": "显示下划线",
       "title": "资料",
       "basicField": "基础字段",
       "customField": "自定义字段",
@@ -967,6 +1087,60 @@
       "delete": "删除",
       "empty": "暂无图片，请上传或粘贴图片"
     },
+    "logoUploader": {
+      "label": "Logo",
+      "uploadFile": "上传图片",
+      "applyUrl": "使用图片链接",
+      "loading": "正在加载图片…",
+      "hide": "隐藏 Logo",
+      "show": "显示 Logo",
+      "remove": "移除 Logo",
+      "drawerTitle": "Logo 设置",
+      "dragHint": "拖拽图片到此处上传",
+      "sizeLimit": "图片不超过 2MB",
+      "uploadTitle": "图片链接",
+      "urlPlaceholder": "输入图片 URL 地址",
+      "invalidUrl": "图片链接无效或无法访问",
+      "typeLimit": "仅支持图片文件",
+      "uploadError": "图片上传失败",
+      "close": "关闭",
+      "config": {
+        "size": "尺寸",
+        "widthPlaceholder": "宽度",
+        "heightPlaceholder": "高度",
+        "aspectRatio": "宽高比",
+        "ratios": {
+          "custom": "自定义"
+        },
+        "borderRadius": "圆角",
+        "borderRadiusOptions": {
+          "none": "无",
+          "medium": "中等",
+          "full": "圆形",
+          "custom": "自定义",
+          "customPlaceholder": "输入圆角值"
+        }
+      },
+      "schoolSearch": {
+        "open": "查找学校校徽",
+        "title": "搜索学校",
+        "placeholder": "输入学校中文名或英文名",
+        "hint": "校徽来源：University Logos。点击校徽使用，未找到可上传图片。",
+        "results": "学校校徽候选",
+        "select": "使用{name}校徽",
+        "source": "来源",
+        "sourceFor": "查看{name}校徽来源",
+        "empty": "未找到匹配学校，可改用全名搜索或上传校徽。",
+        "loading": "正在搜索学校…",
+        "enterName": "输入至少 2 个字符开始搜索。",
+        "error": "学校搜索暂时不可用，请重试或直接上传校徽。",
+        "retry": "重试搜索",
+        "pagination": "学校搜索分页",
+        "previous": "上一页",
+        "next": "下一页",
+        "page": "第 {page} 页"
+      }
+    },
     "editor": {
       "resetToDefault": "恢复默认"
     }
@@ -998,6 +1172,9 @@
     "alignJustify": "两端对齐",
     "bulletList": "无序列表",
     "orderedList": "有序列表",
+    "listNumbering": "有序列表编号选项",
+    "continueNumbering": "继续上次编号",
+    "restartNumbering": "重新从 1 开始",
     "undo": "撤销",
     "redo": "重做",
     "aiPolish": "AI 润色",
@@ -1162,6 +1339,7 @@
       "collapse": "收起预览面板"
     },
     "github": "GitHub",
+    "contact": "联系我",
     "backToDashboard": "返回仪表盘",
     "copyResume": {
       "tooltip": "复制简历",

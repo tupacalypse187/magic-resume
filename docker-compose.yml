@@ -14,6 +14,7 @@ services:
       dockerfile: Dockerfile
       args:
         BASE_IMAGE: magic-resume-base:latest
+        VITE_ORCA_APP_ID: ${VITE_ORCA_APP_ID}
     ports:
       - "3000:3000"
     environment:

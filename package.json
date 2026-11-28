@@ -9,8 +9,12 @@
     "test:ai": "tsx --test tests/*.test.ts",
     "test:ai-models": "tsx --test tests/ai-models.browser.ts",
     "test:resume-import": "tsx --test tests/resume-import.test.ts",
+    "test:markdown-import": "tsx --test tests/markdown-import.test.ts",
+    "test:markdown-import-ui": "node --test tests/markdown-import.browser.mjs",
     "test:preview": "node --test tests/preview.browser.mjs",
+    "test:list-numbering": "node --test tests/list-numbering.browser.mjs",
     "test:font-size": "tsx tests/font-size.browser.ts",
+    "test:fonts": "node --test tests/fonts.browser.mjs",
     "test:mobile": "tsx --test tests/mobile-workbench.browser.ts",
     "build": "vite build",
     "start": "node .output/server/index.mjs",
@@ -21,7 +25,10 @@
     "docker:base": "docker compose build base",
     "docker:build": "docker compose build web",
     "docker:up": "docker compose up -d --build web",
-    "docker:rebuild": "docker compose build base && docker compose up -d --build web"
+    "docker:rebuild": "docker compose build base && docker compose up -d --build web",
+    "optimize:preview-images": "node scripts/optimize-preview-images.mjs",
+    "generate:landing-images": "node scripts/generate-landing-images.mjs",
+    "test:orca-browser": "node --test tests/orcarouter.browser.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

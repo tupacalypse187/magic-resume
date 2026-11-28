@@ -49,3 +49,5 @@ ai-config.json
 # standalone promotional video projects
 /videos/
 /promo-video/
+# Local Cloudflare runtime state
+.wrangler/

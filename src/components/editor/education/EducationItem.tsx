@@ -13,6 +13,7 @@ import { useState, useCallback } from "react";
 import Field from "../Field";
 import ThemeModal from "@/components/shared/ThemeModal";
 import { useTranslations } from "@/i18n/compat/client";
+import LogoSelector from "@/components/shared/LogoSelector";
 
 interface EducationEditorProps {
   education: Education;
@@ -48,6 +49,27 @@ const EducationEditor: React.FC<EducationEditorProps> = ({
             value={education.major}
             onChange={(value) => handleChange("major", value)}
             placeholder={t("placeholders.major")}
+          />
+        </div>
+
+        <div className="bg-card rounded-xl p-3 border border-border">
+          <LogoSelector
+            schoolName={education.school}
+            logo={education.logo}
+            config={education.logoConfig}
+            onLogoChange={(logo, config) => {
+              onSave({
+                ...education,
+                logo: logo || "",
+                logoConfig: config,
+              });
+            }}
+            onConfigChange={(config) => {
+              onSave({
+                ...education,
+                logoConfig: config,
+              });
+            }}
           />
         </div>
 
@@ -98,7 +120,8 @@ const EducationEditor: React.FC<EducationEditorProps> = ({
 };
 
 const EducationItem = ({ education }: { education: Education }) => {
-  const { updateEducation, deleteEducation } = useResumeStore();
+  const updateEducation = useResumeStore((state) => state.updateEducation);
+  const deleteEducation = useResumeStore((state) => state.deleteEducation);
   const dragControls = useDragControls();
   const t = useTranslations("workbench.educationItem");
   const [expandedId, setExpandedId] = useState<string | null>(null);

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionTitle from "./SectionTitle";
 import SectionWrapper from "../../shared/SectionWrapper";
@@ -36,7 +37,7 @@ const CustomSection = ({ sectionId, title, items, globalSettings, showTitle = tr
                                 </motion.div>
                             )}
                             <span className={`text-subtitleFont shrink-0 ${flexLayout ? "ml-auto" : "flex-1 text-right"}`} style={{ fontSize: `${globalSettings?.subheaderSize || 16}px` }}>
-                                {formatDateString(item.dateRange, locale)}
+                                {formatDateString(item.dateRange, locale, globalSettings?.dateFormat)}
                             </span>
                         </motion.div>
                         {!centerSubtitle && item.subtitle && (
@@ -55,4 +56,4 @@ const CustomSection = ({ sectionId, title, items, globalSettings, showTitle = tr
     );
 };
 
-export default CustomSection;
+export default memo(CustomSection);

@@ -4,8 +4,12 @@ import Field from "../Field";
 import { useTranslations } from "@/i18n/compat/client";
 
 const SelfEvaluationPanel = () => {
-    const { activeResume, updateSelfEvaluationContent } = useResumeStore();
-    const selfEvaluationContent = activeResume?.selfEvaluationContent ?? "";
+    const selfEvaluationContent = useResumeStore(
+        (state) => state.activeResume?.selfEvaluationContent ?? ""
+    );
+    const updateSelfEvaluationContent = useResumeStore(
+        (state) => state.updateSelfEvaluationContent
+    );
     const t = useTranslations("workbench.selfEvaluation");
     const handleChange = (value: string) => {
         updateSelfEvaluationContent(value);
