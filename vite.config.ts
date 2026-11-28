@@ -15,12 +15,34 @@ export default defineConfig({
     noExternal: ["pdfjs-dist"]
   },
   plugins: [
+    {
+      name: "resume-font-cors",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          if (req.url?.startsWith("/fonts/resume/")) {
+            res.setHeader("Access-Control-Allow-Origin", "*");
+          }
+          next();
+        });
+      },
+    },
     tsconfigPaths(),
     tanstackStart({
       srcDirectory: "src",
       router: {
         routesDirectory: "routes"
-      }
+      },
+      // Public pages have no request-specific data. Build them once instead of
+      // spending Worker CPU rendering the same document on every visit.
+      pages: [{ path: "/zh" }, { path: "/en" }, { path: "/zh/offerin" }],
+      prerender: {
+        enabled: true,
+        autoStaticPathsDiscovery: false,
+        crawlLinks: false,
+        autoSubfolderIndex: false,
+        failOnError: true,
+      },
+      sitemap: { enabled: false },
     }),
     viteReact(),
     nitro()

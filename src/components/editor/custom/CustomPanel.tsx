@@ -11,10 +11,14 @@ import { useTranslations } from "@/i18n/compat/client";
 import { getCustomModulePreset } from "@/config/customModules";
 
 const CustomPanel = memo(({ sectionId }: { sectionId: string }) => {
-  const { addCustomItem, updateCustomData, updateCustomItem, activeResume } =
-    useResumeStore();
+  const addCustomItem = useResumeStore((state) => state.addCustomItem);
+  const updateCustomData = useResumeStore((state) => state.updateCustomData);
+  const updateCustomItem = useResumeStore((state) => state.updateCustomItem);
+  const activeResume = useResumeStore((state) => state.activeResume);
   const { customData, menuSections } = activeResume || {};
-  const items = (customData?.[sectionId] || []) as CustomItemType[];
+  const items = useResumeStore(
+    (state) => state.activeResume?.customData?.[sectionId] || []
+  ) as CustomItemType[];
   const t = useTranslations("workbench.sidePanel.layout");
 
   const section = menuSections?.find((s) => s.id === sectionId);

@@ -96,7 +96,9 @@ const CustomItem = ({
   item: CustomItemType;
   sectionId: string;
 }) => {
-  const { updateCustomItem, removeCustomItem, activeResume } = useResumeStore();
+  const updateCustomItem = useResumeStore((state) => state.updateCustomItem);
+  const removeCustomItem = useResumeStore((state) => state.removeCustomItem);
+  const activeResume = useResumeStore((state) => state.activeResume);
   const baseType = activeResume?.menuSections?.find(
     (s) => s.id === sectionId
   )?.baseType;

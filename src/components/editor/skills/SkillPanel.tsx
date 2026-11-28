@@ -4,8 +4,12 @@ import Field from "../Field";
 import { useTranslations } from "@/i18n/compat/client";
 
 const SkillPanel = () => {
-  const { activeResume, updateSkillContent } = useResumeStore();
-  const { skillContent } = activeResume || {};
+  const skillContent = useResumeStore(
+    (state) => state.activeResume?.skillContent
+  );
+  const updateSkillContent = useResumeStore(
+    (state) => state.updateSkillContent
+  );
   const t = useTranslations("workbench.sidePanel.layout");
   const handleChange = (value: string) => {
     updateSkillContent(value);

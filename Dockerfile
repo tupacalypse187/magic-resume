@@ -7,6 +7,8 @@ RUN npm install -g corepack@latest && corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+ARG VITE_ORCA_APP_ID
+ENV VITE_ORCA_APP_ID=$VITE_ORCA_APP_ID
 COPY . .
 RUN pnpm run build
 

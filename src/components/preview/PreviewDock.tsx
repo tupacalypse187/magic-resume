@@ -13,7 +13,8 @@ import {
   Eye,
   FileText,
   ClipboardCheck,
-  MessageSquare
+  MessageSquare,
+  Phone
 } from "lucide-react";
 import { RiMarkdownLine } from "@remixicon/react";
 import { toast } from "sonner";
@@ -42,6 +43,7 @@ import { ReviewDrawer } from "@/components/editor/review/ReviewDrawer";
 import { ChatPanel } from "@/components/editor/chat/ChatPanel";
 import { FAQDialog } from "./FAQDialog";
 import PdfExport from "@/components/shared/PdfExport";
+import { ContactPopover } from "@/components/shared/ContactPopover";
 
 export type IconProps = React.HTMLAttributes<SVGElement>;
 
@@ -101,8 +103,15 @@ const PreviewDock = ({
   const { startReview, isReviewing } = useResumeReview();
   const { isOpen: chatOpen, toggleOpen: toggleChat } = useChatStore();
 
-  const { duplicateResume, setActiveResume, activeResumeId, activeResume, updateGlobalSettings } = useResumeStore();
-  const { globalSettings = {} } = activeResume || {};
+  const duplicateResume = useResumeStore((state) => state.duplicateResume);
+  const setActiveResume = useResumeStore((state) => state.setActiveResume);
+  const activeResumeId = useResumeStore((state) => state.activeResumeId);
+  const autoOnePage = useResumeStore((state) =>
+    Boolean(state.activeResume?.globalSettings?.autoOnePage)
+  );
+  const updateGlobalSettings = useResumeStore(
+    (state) => state.updateGlobalSettings
+  );
 
   const { checkConfiguration } = useAIConfiguration();
 
@@ -215,7 +224,7 @@ const PreviewDock = ({
                   <TooltipTrigger asChild>
                     <div
                       className={cn(
-                        "flex cursor-pointer h-7 w-7 items-center justify-center rounded-lg",
+                        "flex cursor-pointer h-[30px] w-[30px] items-center justify-center rounded-sm",
                         "hover:bg-gray-100/50 dark:hover:bg-secondary/50",
                         "transition-all duration-200",
                         isReviewing && "animate-pulse"
@@ -268,16 +277,16 @@ const PreviewDock = ({
                         "flex cursor-pointer h-7 w-7 items-center justify-center rounded-lg",
                         "hover:bg-gray-100/50 dark:hover:bg-neutral-800/50",
                         "transition-all duration-200",
-                        globalSettings?.autoOnePage && [
+                        autoOnePage && [
                           "bg-primary text-primary-foreground",
                           "hover:bg-primary/90 dark:hover:bg-primary/90",
                           "shadow-sm"
                         ]
                       )}
                       onClick={() => {
-                        updateGlobalSettings({ autoOnePage: !globalSettings?.autoOnePage });
+                        updateGlobalSettings({ autoOnePage: !autoOnePage });
                         toast.success(
-                          globalSettings?.autoOnePage
+                          autoOnePage
                             ? t("autoOnePage.disabled")
                             : t("autoOnePage.enabled")
                         );
@@ -421,7 +430,7 @@ const PreviewDock = ({
                         "flex cursor-pointer h-7 w-7 items-center justify-center rounded-lg",
                         "hover:bg-gray-100/50 dark:hover:bg-secondary/50"
                       )}
-                      onClick={() => router.push("/app/dashboard")}
+                      onClick={() => router.push("/app/dashboard/resumes")}
                     >
                       <Home className="h-4 w-4" />
                     </div>
@@ -450,6 +459,35 @@ const PreviewDock = ({
                   </TooltipContent>
                 </Tooltip>
               </DockIcon>
+              <ContactPopover
+                side="left"
+                align="end"
+                sideOffset={14}
+                renderWrapper={(popover) => (
+                  <DockIcon>
+                    <Tooltip>
+                      {popover}
+                      <TooltipContent side="left" sideOffset={10}>
+                        <p>{t("contact")}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </DockIcon>
+                )}
+              >
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={t("contact")}
+                    className={cn(
+                      "flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg transition-all",
+                      "hover:bg-gray-100/50 dark:hover:bg-secondary/50",
+                      "active:scale-95"
+                    )}
+                  >
+                    <Phone className="h-4 w-4" />
+                  </button>
+                </TooltipTrigger>
+              </ContactPopover>
             </div>
           </Dock>
         </TooltipProvider>
@@ -466,4 +504,4 @@ const PreviewDock = ({
   );
 };
 
-export default PreviewDock;
+export default React.memo(PreviewDock);

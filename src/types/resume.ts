@@ -16,6 +16,24 @@ export const DEFAULT_CONFIG: PhotoConfig = {
   visible: true,
 };
 
+export interface LogoConfig {
+  width: number;
+  height: number;
+  aspectRatio: "1:1" | "4:3" | "3:4" | "16:9" | "custom";
+  borderRadius: "none" | "medium" | "full" | "custom";
+  customBorderRadius: number;
+  visible?: boolean;
+}
+
+export const DEFAULT_LOGO_CONFIG: LogoConfig = {
+  width: 20,
+  height: 20,
+  aspectRatio: "1:1",
+  borderRadius: "none",
+  customBorderRadius: 0,
+  visible: true,
+};
+
 export const getRatioMultiplier = (ratio: PhotoConfig["aspectRatio"]) => {
   switch (ratio) {
     case "4:3":
@@ -29,7 +47,7 @@ export const getRatioMultiplier = (ratio: PhotoConfig["aspectRatio"]) => {
   }
 };
 
-export const getBorderRadiusValue = (config?: PhotoConfig) => {
+export const getBorderRadiusValue = (config?: PhotoConfig | LogoConfig) => {
   if (!config) return "0";
 
   switch (config.borderRadius) {
@@ -67,6 +85,7 @@ export interface BasicInfo {
   name: string;
   title: string;
   email: string;
+  emailUnderline?: boolean;
   phone: string;
   location: string;
   icons: Record<string, string>;
@@ -91,6 +110,8 @@ export interface Education {
   gpa?: string;
   description?: string;
   visible?: boolean;
+  logo?: string;
+  logoConfig?: LogoConfig;
 }
 
 export interface Experience {
@@ -100,6 +121,8 @@ export interface Experience {
   date: string;
   details: string;
   visible?: boolean;
+  logo?: string;
+  logoConfig?: LogoConfig;
 }
 
 export interface Skill {
@@ -140,6 +163,16 @@ export interface Publication {
   visible: boolean;
 }
 
+export const RESUME_DATE_FORMATS = [
+  "YYYY/MM",
+  "YYYY.MM",
+  "YYYY-MM",
+  "MM/YYYY",
+  "short-month",
+] as const;
+
+export type ResumeDateFormat = (typeof RESUME_DATE_FORMATS)[number];
+
 export type GlobalSettings = {
   themeColor?: string | undefined;
   fontFamily?: string | undefined;
@@ -154,6 +187,7 @@ export type GlobalSettings = {
   centerSubtitle?: boolean | undefined;
   flexibleHeaderLayout?: boolean | undefined;
   autoOnePage?: boolean | undefined;
+  dateFormat?: ResumeDateFormat | undefined;
 };
 
 export interface ResumeTheme {
